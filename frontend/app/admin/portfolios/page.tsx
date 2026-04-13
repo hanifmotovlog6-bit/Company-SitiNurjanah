@@ -1,3 +1,4 @@
+// app/admin/portfolios/page.tsx
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -36,14 +37,14 @@ export default function AdminPortfolios() {
   if (loading) {
     return (
       <div className="flex justify-center items-center h-64">
-        <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-red-600"></div>
+        <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-gold-600"></div>
       </div>
     );
   }
 
   return (
     <div className="p-4 md:p-6 bg-gray-50 min-h-screen">
-      {/* Header */}
+      {/* Header dengan aksen emas */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
         <div>
           <h1 className="text-2xl md:text-3xl font-bold text-gray-800">Portfolio Perusahaan</h1>
@@ -51,7 +52,7 @@ export default function AdminPortfolios() {
         </div>
         <Link
           href="/admin/portfolios/create"
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-red-600 text-white rounded-lg hover:bg-red-700 transition shadow-sm text-sm font-medium"
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-gold-600 text-white rounded-lg hover:bg-gold-700 transition shadow-sm text-sm font-medium"
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -63,8 +64,8 @@ export default function AdminPortfolios() {
       {/* Grid Portfolio */}
       {portfolios.length === 0 ? (
         <div className="bg-white rounded-lg border border-gray-200 p-12 text-center shadow-sm">
-          <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-            <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="w-16 h-16 bg-gold-50 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg className="w-8 h-8 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
           </div>
@@ -75,7 +76,7 @@ export default function AdminPortfolios() {
           {portfolios.map((item: any) => (
             <div
               key={item.id}
-              className="group bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-gray-200 hover:border-red-200 hover:-translate-y-0.5"
+              className="group bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-gray-200 hover:border-gold-300 hover:-translate-y-0.5"
             >
               {/* Area gambar */}
               <div className="relative h-48 overflow-hidden bg-gray-100">
@@ -92,8 +93,8 @@ export default function AdminPortfolios() {
                     </svg>
                   </div>
                 )}
-                {/* Badge tahun atau kategori */}
-                <div className="absolute top-3 left-3 bg-red-600/90 backdrop-blur-sm text-white text-xs px-2 py-1 rounded-full font-medium">
+                {/* Badge tahun - gold */}
+                <div className="absolute top-3 left-3 bg-gold-600/90 backdrop-blur-sm text-white text-xs px-2 py-1 rounded-full font-medium">
                   {item.year || (item.project_date ? new Date(item.project_date).getFullYear() : '2024')}
                 </div>
                 {item.client && (
@@ -112,12 +113,12 @@ export default function AdminPortfolios() {
                 {item.technologies && item.technologies.length > 0 && (
                   <div className="flex flex-wrap gap-1.5 mt-3">
                     {item.technologies.slice(0, 3).map((tech: string, idx: number) => (
-                      <span key={idx} className="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">
+                      <span key={idx} className="text-xs bg-gold-50 text-gold-700 px-2 py-0.5 rounded-full">
                         {tech}
                       </span>
                     ))}
                     {item.technologies.length > 3 && (
-                      <span className="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">
+                      <span className="text-xs bg-gold-50 text-gold-700 px-2 py-0.5 rounded-full">
                         +{item.technologies.length - 3}
                       </span>
                     )}
@@ -128,7 +129,7 @@ export default function AdminPortfolios() {
                 <div className="flex justify-end gap-3 mt-4 pt-3 border-t border-gray-100">
                   <Link
                     href={`/admin/portfolios/edit/${item.id}`}
-                    className="text-sm font-medium text-gray-600 hover:text-red-600 transition flex items-center gap-1"
+                    className="text-sm font-medium text-gray-600 hover:text-gold-600 transition flex items-center gap-1"
                   >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />

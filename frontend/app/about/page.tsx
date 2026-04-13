@@ -3,12 +3,12 @@
 
 import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
-import { 
-  getAboutData, 
-  parseValues, 
-  formatMission, 
-  AboutData, 
-  AboutValue 
+import {
+  getAboutData,
+  parseValues,
+  formatMission,
+  AboutData,
+  AboutValue,
 } from "@/lib/aboutService";
 
 // ========== HOOK SCROLL REVEAL ==========
@@ -33,13 +33,19 @@ const useScrollReveal = () => {
   return { ref, isVisible };
 };
 
-const RevealSection = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => {
+const RevealSection = ({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) => {
   const { ref, isVisible } = useScrollReveal();
   return (
     <div
       ref={ref as any}
-      className={`transition-all duration-500 ease-out ${
-        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+      className={`transition-all duration-700 ease-out ${
+        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
       } ${className}`}
     >
       {children}
@@ -50,7 +56,7 @@ const RevealSection = ({ children, className = "" }: { children: React.ReactNode
 // ========== LOADING STATE ==========
 const LoadingSpinner = () => (
   <div className="flex justify-center items-center min-h-screen">
-    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-red-600"></div>
+    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gold-600"></div>
   </div>
 );
 
@@ -58,15 +64,30 @@ export default function AboutPage() {
   const [aboutData, setAboutData] = useState<AboutData | null>(null);
   const [loading, setLoading] = useState(true);
   const [values, setValues] = useState<AboutValue[]>([
-    { title: "Kecepatan Tanpa Kompromi", description: "Setiap pesanan diproses dengan sistem efisien sehingga Anda tidak perlu menunggu lama, namun rasa tetap terjaga.", icon: "⚡" },
-    { title: "Kualitas Bahan Baku", description: "Hanya bahan segar, tanpa pengawet. Daging sapi pilihan, ayam kampung, sayuran organik, dan rempah asli.", icon: "🥩" },
-    { title: "Komunitas Foodie", description: "Kami membangun ruang bagi pecinta kuliner untuk berbagi pengalaman, review, dan eksplorasi rasa bersama.", icon: "👥" }
+    {
+      title: "Integritas Tanpa Tawar",
+      description:
+        "Kami menjunjung tinggi kejujuran, transparansi, dan komitmen terhadap setiap klien.",
+      icon: "⚖️",
+    },
+    {
+      title: "Inovasi Berkelanjutan",
+      description:
+        "Terus beradaptasi dengan tren bisnis global dan teknologi terbaru untuk solusi terbaik.",
+      icon: "💡",
+    },
+    {
+      title: "Kolaborasi Strategis",
+      description:
+        "Membangun kemitraan jangka panjang dengan klien sebagai mitra, bukan sekadar vendor.",
+      icon: "🤝",
+    },
   ]);
   const [missionList, setMissionList] = useState<string[]>([
-    "Menyajikan menu dengan waktu tunggu maksimal 15 menit tanpa mengurangi kualitas.",
-    "Bermitra dengan petani lokal untuk bahan baku segar setiap hari.",
-    "Mengembangkan menu inovatif yang menggabungkan cita rasa internasional dengan sentuhan lokal.",
-    "Menciptakan pengalaman pelanggan yang ramah, cepat, dan berkesan melalui teknologi digital."
+    "Memberikan solusi konsultasi yang terukur dan berbasis data untuk setiap klien.",
+    "Meningkatkan kapasitas bisnis melalui pendekatan yang adaptif dan inovatif.",
+    "Menjadi mitra terpercaya dalam transformasi digital dan strategi pertumbuhan.",
+    "Membangun ekosistem bisnis yang berkelanjutan melalui kolaborasi lintas sektor.",
   ]);
 
   useEffect(() => {
@@ -74,33 +95,52 @@ export default function AboutPage() {
       setLoading(true);
       const data = await getAboutData();
       setAboutData(data);
-      
+
       if (data) {
         let parsedValues = parseValues(data.values);
-        if (!parsedValues || parsedValues.length === 0) {
+        if (!Array.isArray(parsedValues) || parsedValues.length === 0) {
           parsedValues = [
-            { title: "Kecepatan Tanpa Kompromi", description: "Setiap pesanan diproses dengan sistem efisien sehingga Anda tidak perlu menunggu lama, namun rasa tetap terjaga.", icon: "⚡" },
-            { title: "Kualitas Bahan Baku", description: "Hanya bahan segar, tanpa pengawet. Daging sapi pilihan, ayam kampung, sayuran organik, dan rempah asli.", icon: "🥩" },
-            { title: "Komunitas Foodie", description: "Kami membangun ruang bagi pecinta kuliner untuk berbagi pengalaman, review, dan eksplorasi rasa bersama.", icon: "👥" }
+            {
+              title: "Integritas Tanpa Tawar",
+              description:
+                "Kami menjunjung tinggi kejujuran, transparansi, dan komitmen terhadap setiap klien.",
+              icon: "⚖️",
+            },
+            {
+              title: "Inovasi Berkelanjutan",
+              description:
+                "Terus beradaptasi dengan tren bisnis global dan teknologi terbaru untuk solusi terbaik.",
+              icon: "💡",
+            },
+            {
+              title: "Kolaborasi Strategis",
+              description:
+                "Membangun kemitraan jangka panjang dengan klien sebagai mitra, bukan sekadar vendor.",
+              icon: "🤝",
+            },
           ];
         }
         setValues(parsedValues);
-        
+
         let parsedMission = formatMission(data.mission);
-        if (!parsedMission || parsedMission.length === 0 || (parsedMission.length === 1 && parsedMission[0] === "")) {
+        if (
+          !Array.isArray(parsedMission) ||
+          parsedMission.length === 0 ||
+          (parsedMission.length === 1 && parsedMission[0] === "")
+        ) {
           parsedMission = [
-            "Menyajikan menu dengan waktu tunggu maksimal 15 menit tanpa mengurangi kualitas.",
-            "Bermitra dengan petani lokal untuk bahan baku segar setiap hari.",
-            "Mengembangkan menu inovatif yang menggabungkan cita rasa internasional dengan sentuhan lokal.",
-            "Menciptakan pengalaman pelanggan yang ramah, cepat, dan berkesan melalui teknologi digital."
+            "Memberikan solusi konsultasi yang terukur dan berbasis data untuk setiap klien.",
+            "Meningkatkan kapasitas bisnis melalui pendekatan yang adaptif dan inovatif.",
+            "Menjadi mitra terpercaya dalam transformasi digital dan strategi pertumbuhan.",
+            "Membangun ekosistem bisnis yang berkelanjutan melalui kolaborasi lintas sektor.",
           ];
         }
         setMissionList(parsedMission);
       }
-      
+
       setLoading(false);
     };
-    
+
     fetchData();
   }, []);
 
@@ -112,40 +152,70 @@ export default function AboutPage() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-800 mb-4">Data Tidak Ditemukan</h1>
+          <h1 className="text-2xl font-bold text-gray-800 mb-4">
+            Data Tidak Ditemukan
+          </h1>
           <p className="text-gray-600">Silakan hubungi administrator.</p>
         </div>
       </div>
     );
   }
 
+  const safeValues = Array.isArray(values) ? values : [];
+  const safeMissionList = Array.isArray(missionList) ? missionList : [];
+
   return (
     <main className="bg-white overflow-hidden font-sans">
-      {/* ========== HERO SECTION - FOTO DI ATAS, TEXT RATA KIRI ========== */}
-      <section className="relative w-full">
-        {/* Hero Image - Full width dengan overlay gradien */}
-        <div className="relative h-[60vh] md:h-[70vh] w-full overflow-hidden">
-          <div
-            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-            style={{
-              backgroundImage: `url(https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQiqy14nBj6yacITdD8afM8W5O7tU3xRabvIdppiD2qc2Iyaymh)`,
-            }}
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-transparent" />
-          </div>
-          
-          {/* Text Content - Posisi kiri bawah dengan styling berbeda */}
-          <div className="absolute bottom-0 left-0 right-0 pb-16 md:pb-24 px-6 md:px-12 lg:px-24">
-            <div className="max-w-3xl">
-              <div className="inline-block px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-sm text-white text-sm font-semibold tracking-wide mb-5 border border-white/30">
+      {/* ========== HERO SECTION ========== */}
+      <section className="relative w-full py-16 md:py-24 bg-gradient-to-br from-white via-gold-50/40 to-white">
+        {/* Decorative pattern */}
+        <div className="absolute inset-0 opacity-10 pointer-events-none">
+          <div className="absolute top-20 left-10 w-72 h-72 bg-gold-400 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-10 right-10 w-80 h-80 bg-gold-500 rounded-full blur-3xl"></div>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24 relative z-10">
+          <div className="flex flex-col md:flex-row items-center gap-12">
+            {/* Foto dengan overlay emas */}
+            <div className="md:w-5/12">
+              <div className="relative group">
+                <div className="absolute -inset-2 bg-gradient-to-r from-gold-400 to-gold-600 rounded-2xl blur-xl opacity-70 group-hover:opacity-100 transition duration-500"></div>
+                <div className="relative overflow-hidden rounded-2xl shadow-2xl">
+                  <img
+                    src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=600&h=600&fit=crop"
+                    alt="Tentang KonsultasiEmas"
+                    className="w-full h-auto object-cover aspect-square"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-tr from-gold-900/30 via-transparent to-transparent"></div>
+                </div>
+              </div>
+            </div>
+
+            {/* Teks */}
+            <div className="md:w-7/12 text-center md:text-left">
+              <div className="inline-block px-4 py-1 rounded-full bg-gold-100 text-gold-700 text-sm font-semibold tracking-wide mb-5 border border-gold-300 shadow-sm">
                 ✦ Tentang Kami ✦
               </div>
-              <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-4 leading-tight drop-shadow-2xl">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-4 leading-tight">
                 {aboutData.hero_title}
               </h1>
-              <p className="text-base md:text-xl text-white/90 max-w-2xl leading-relaxed">
+              <p className="text-lg md:text-xl text-gray-600 leading-relaxed">
                 {aboutData.hero_subtitle}
               </p>
+              <div className="mt-8 flex flex-wrap gap-5 justify-center md:justify-start">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 bg-gold-600 hover:bg-gold-700 text-white px-7 py-3 rounded-full font-semibold transition-all duration-300 shadow-md hover:shadow-lg hover:scale-105 active:scale-95"
+                >
+                  Hubungi Kami <span>→</span>
+                </Link>
+                <Link
+                  href="/services"
+                  className="inline-flex items-center gap-2 border-2 border-gold-600 text-gold-600 hover:bg-gold-600 hover:text-white px-7 py-3 rounded-full font-semibold transition-all duration-300 hover:shadow-md hover:scale-105 active:scale-95"
+                >
+                  Lihat Layanan
+                </Link>
+              </div>
             </div>
           </div>
         </div>
@@ -153,66 +223,118 @@ export default function AboutPage() {
 
       {/* ========== DESKRIPSI PERUSAHAAN ========== */}
       <RevealSection>
-        <section className="w-full py-24 bg-white">
+        <section className="w-full py-20 bg-white">
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-12">
-              <span className="text-red-600 font-semibold tracking-wide uppercase text-sm">Tentang Perusahaan</span>
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mt-2">Perjalanan Kami</h2>
-              <div className="w-16 h-0.5 bg-red-500 mx-auto mt-4 rounded-full"></div>
+              <span className="text-gold-600 font-semibold tracking-wide uppercase text-sm">
+                Perjalanan Kami
+              </span>
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mt-2">
+                Evolusi Menuju Keunggulan
+              </h2>
+              <div className="w-20 h-0.5 bg-gold-500 mx-auto mt-4 rounded-full"></div>
             </div>
             <div className="prose prose-lg text-gray-700 mx-auto text-justify leading-relaxed space-y-6">
-              <p className="text-xl text-red-700 font-medium italic text-center">
-                "Bukan sekadar makanan cepat saji. Ini pengalaman rasa yang dirancang untuk gaya hidup modern tanpa mengorbankan kualitas."
+              <p className="text-xl text-gold-700 font-medium italic text-center">
+                "Bukan sekadar konsultan. Kami adalah mitra strategis yang
+                berkomitmen pada pertumbuhan bisnis Anda."
               </p>
-              <div className="text-gray-600 leading-loose" dangerouslySetInnerHTML={{ __html: aboutData.description.replace(/\n/g, "<br/>") }} />
+              <div
+                className="text-gray-600 leading-loose"
+                dangerouslySetInnerHTML={{
+                  __html: aboutData.description.replace(/\n/g, "<br/>"),
+                }}
+              />
             </div>
           </div>
         </section>
       </RevealSection>
 
-      {/* ========== VISI & MISI - GAYA ARTIKEL/ELEGAN (BUKAN CARD) ========== */}
+      {/* ========== VISI & MISI ========== */}
       <RevealSection>
-        <section className="w-full py-24 bg-gradient-to-b from-gray-50 to-white">
+        <section className="w-full py-20 bg-gradient-to-b from-gold-50/60 to-white">
           <div className="max-w-6xl mx-auto px-6">
             <div className="text-center mb-16">
-              <span className="text-red-600 font-semibold tracking-wide uppercase text-sm">Arahan Strategis</span>
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mt-2">Visi & Misi</h2>
-              <div className="w-16 h-0.5 bg-red-500 mx-auto mt-4 rounded-full"></div>
-              <p className="text-gray-500 mt-4 max-w-2xl mx-auto">Landasan kami dalam memberikan pelayanan terbaik</p>
+              <span className="text-gold-600 font-semibold tracking-wide uppercase text-sm">
+                Arahan Strategis
+              </span>
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mt-2">
+                Visi & Misi
+              </h2>
+              <div className="w-20 h-0.5 bg-gold-500 mx-auto mt-4 rounded-full"></div>
+              <p className="text-gray-500 mt-4 max-w-2xl mx-auto">
+                Landasan kami dalam memberikan pelayanan terbaik
+              </p>
             </div>
-            
+
             <div className="space-y-12">
-              {/* Visi - Gaya Artikel Elegan */}
-              <div className="border-l-4 border-red-500 pl-8 md:pl-10 py-2">
+              {/* Visi */}
+              <div className="border-l-4 border-gold-500 pl-8 md:pl-10 py-2 bg-white/70 rounded-r-2xl shadow-sm hover:shadow-md transition-all">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
-                    <svg className="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  <div className="w-12 h-12 bg-gold-100 rounded-full flex items-center justify-center group-hover:bg-gold-600 transition">
+                    <svg
+                      className="w-6 h-6 text-gold-600"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={1.5}
+                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                      />
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={1.5}
+                        d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                      />
                     </svg>
                   </div>
-                  <h3 className="text-2xl md:text-3xl font-bold text-gray-800">Visi Kami</h3>
+                  <h3 className="text-2xl md:text-3xl font-bold text-gray-800">
+                    Visi Kami
+                  </h3>
                 </div>
                 <p className="text-gray-600 text-lg leading-relaxed pl-16">
                   {aboutData.vision}
                 </p>
               </div>
 
-              {/* Misi - Gaya Artikel dengan bullet points custom */}
-              <div className="border-l-4 border-red-300 pl-8 md:pl-10 py-2">
+              {/* Misi */}
+              <div className="border-l-4 border-gold-300 pl-8 md:pl-10 py-2 bg-white/40 rounded-r-2xl">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-12 h-12 bg-red-50 rounded-full flex items-center justify-center">
-                    <svg className="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  <div className="w-12 h-12 bg-gold-50 rounded-full flex items-center justify-center">
+                    <svg
+                      className="w-6 h-6 text-gold-500"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={1.5}
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                      />
                     </svg>
                   </div>
-                  <h3 className="text-2xl md:text-3xl font-bold text-gray-800">Misi Kami</h3>
+                  <h3 className="text-2xl md:text-3xl font-bold text-gray-800">
+                    Misi Kami
+                  </h3>
                 </div>
-                <div className="pl-16">
-                  {missionList.map((item, index) => (
-                    <div key={index} className="flex gap-3 mb-3 group">
-                      <span className="text-red-500 font-bold text-lg mt-0.5">{(index + 1).toString().padStart(2, '0')}.</span>
-                      <span className="text-gray-600 leading-relaxed flex-1">{item}</span>
+                <div className="pl-16 space-y-3">
+                  {safeMissionList.map((item, index) => (
+                    <div
+                      key={index}
+                      className="flex gap-3 group cursor-default transition-all duration-200 hover:translate-x-1"
+                    >
+                      <span className="text-gold-500 font-bold text-lg mt-0.5 group-hover:text-gold-700">
+                        {(index + 1).toString().padStart(2, "0")}.
+                      </span>
+                      <span className="text-gray-600 leading-relaxed flex-1 group-hover:text-gray-800">
+                        {item}
+                      </span>
                     </div>
                   ))}
                 </div>
@@ -222,27 +344,42 @@ export default function AboutPage() {
         </section>
       </RevealSection>
 
-      {/* ========== NILAI-NILAI PERUSAHAAN - 3 PILAR ========== */}
-
-      {/* ========== CTA SECTION ========== */}
+      {/* ========== NILAI-NILAI PERUSAHAAN ========== */}
       <RevealSection>
-        <section className="w-full py-20 bg-gradient-to-r from-red-600 to-red-500 text-white">
-          <div className="max-w-4xl mx-auto px-6 text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Siap Menikmati Rasa Terbaik?</h2>
-            <p className="text-red-100 text-lg mb-8">Kunjungi outlet terdekat atau pesan online sekarang juga.</p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="/services"
-                className="px-8 py-3 bg-white text-red-700 font-semibold rounded-full shadow-md hover:shadow-xl transition transform hover:scale-105"
-              >
-                Lihat Menu
-              </Link>
-              <Link
-                href="/contact"
-                className="px-8 py-3 border-2 border-white text-white font-semibold rounded-full hover:bg-white hover:text-red-700 transition"
-              >
-                Hubungi Kami
-              </Link>
+        <section className="w-full py-20 bg-white">
+          <div className="max-w-7xl mx-auto px-6">
+            <div className="text-center mb-16">
+              <span className="text-gold-600 font-semibold tracking-wide uppercase text-sm">
+                Landasan Kami
+              </span>
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mt-2">
+                Nilai-Nilai Perusahaan
+              </h2>
+              <div className="w-20 h-0.5 bg-gold-500 mx-auto mt-4 rounded-full"></div>
+              <p className="text-gray-500 mt-4 max-w-2xl mx-auto">
+                Prinsip yang memandu setiap langkah kami
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {safeValues.map((value, index) => (
+                <div
+                  key={index}
+                  className="group bg-white rounded-2xl p-8 transition-all duration-300 border border-gray-100 hover:border-gold-300 hover:shadow-xl hover:-translate-y-1 cursor-default"
+                >
+                  <div className="w-16 h-16 bg-gold-100 rounded-2xl flex items-center justify-center text-3xl mb-5 transition-all duration-300 group-hover:bg-gold-600 group-hover:shadow-md">
+                    <span className="transition-colors duration-300 group-hover:text-white">
+                      {value.icon}
+                    </span>
+                  </div>
+                  <h3 className="text-xl font-bold text-gray-800 mb-3 transition-colors duration-300 group-hover:text-gold-700">
+                    {value.title}
+                  </h3>
+                  <p className="text-gray-600 leading-relaxed">
+                    {value.description}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </section>

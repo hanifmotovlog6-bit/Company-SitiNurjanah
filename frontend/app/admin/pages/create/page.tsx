@@ -1,3 +1,4 @@
+// app/admin/pages/create/page.tsx
 'use client';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -66,10 +67,10 @@ export default function CreatePage() {
 
   return (
     <div className="max-w-6xl mx-auto py-6 px-4 md:px-6">
-      {/* Header */}
+      {/* Header dengan aksen emas */}
       <div className="mb-6">
         <div className="flex items-center gap-3">
-          <div className="w-1.5 h-8 bg-red-500 rounded-full"></div>
+          <div className="w-1.5 h-8 bg-gold-500 rounded-full"></div>
           <h1 className="text-2xl md:text-3xl font-bold text-gray-800">
             Tambah Halaman Baru
           </h1>
@@ -94,14 +95,14 @@ export default function CreatePage() {
               {/* Judul Halaman */}
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-1.5">
-                  Judul Halaman <span className="text-red-500">*</span>
+                  Judul Halaman <span className="text-gold-500">*</span>
                 </label>
                 <input
                   type="text"
                   value={form.title}
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
                   required
-                  className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent transition bg-white"
+                  className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-gold-400 focus:border-transparent transition bg-white"
                   placeholder="Contoh: Tentang Kami, Layanan, dll"
                 />
               </div>
@@ -109,14 +110,14 @@ export default function CreatePage() {
               {/* Konten */}
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-1.5">
-                  Konten (HTML / teks) <span className="text-red-500">*</span>
+                  Konten (HTML / teks) <span className="text-gold-500">*</span>
                 </label>
                 <textarea
                   value={form.content}
                   onChange={(e) => setForm({ ...form, content: e.target.value })}
                   required
                   rows={10}
-                  className="w-full border border-gray-200 rounded-lg px-4 py-2.5 font-mono text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent transition bg-white resize-y"
+                  className="w-full border border-gray-200 rounded-lg px-4 py-2.5 font-mono text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-gold-400 focus:border-transparent transition bg-white resize-y"
                   placeholder="Anda bisa menggunakan tag HTML seperti <p>, <strong>, <ul>, dll."
                 />
                 <p className="text-xs text-gray-400 mt-1 flex items-center gap-1">
@@ -130,7 +131,7 @@ export default function CreatePage() {
                 <label className="block text-sm font-semibold text-gray-700 mb-1.5">
                   Gambar Utama (opsional)
                 </label>
-                <div className="border-2 border-dashed border-gray-200 rounded-lg p-4 hover:border-red-300 transition bg-gray-50/20">
+                <div className="border-2 border-dashed border-gray-200 rounded-lg p-4 hover:border-gold-300 transition bg-gray-50/20">
                   <input
                     type="file"
                     accept="image/*"
@@ -152,7 +153,7 @@ export default function CreatePage() {
                 <select
                   value={form.status ? '1' : '0'}
                   onChange={(e) => setForm({ ...form, status: e.target.value === '1' })}
-                  className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent transition bg-white"
+                  className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-gold-400 focus:border-transparent transition bg-white"
                 >
                   <option value="1">✅ Aktif (ditampilkan)</option>
                   <option value="0">⛔ Nonaktif (disembunyikan)</option>
@@ -171,7 +172,7 @@ export default function CreatePage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="px-5 py-2.5 rounded-lg bg-red-600 text-white font-medium hover:bg-red-700 transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                  className="px-5 py-2.5 rounded-lg bg-gold-600 text-white font-medium hover:bg-gold-700 transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
                 >
                   {loading ? (
                     <>
@@ -200,7 +201,7 @@ export default function CreatePage() {
           <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden sticky top-24">
             <div className="px-5 py-3 bg-gray-50 border-b border-gray-200">
               <h3 className="text-sm font-semibold text-gray-700 flex items-center gap-2">
-                <svg className="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                 </svg>
@@ -209,7 +210,7 @@ export default function CreatePage() {
             </div>
             <div className="p-5 max-h-[500px] overflow-y-auto">
               <div className="prose prose-sm max-w-none">
-                <h2 className="text-xl font-bold text-gray-800 border-l-4 border-red-500 pl-3 mb-4">{form.title || 'Judul Halaman'}</h2>
+                <h2 className="text-xl font-bold text-gray-800 border-l-4 border-gold-500 pl-3 mb-4">{form.title || 'Judul Halaman'}</h2>
                 {imagePreview && (
                   <div className="mb-4">
                     <img src={imagePreview} alt="Preview" className="w-full max-h-48 object-cover rounded-lg border border-gray-200" />

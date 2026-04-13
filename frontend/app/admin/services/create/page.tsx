@@ -1,3 +1,4 @@
+// app/admin/services/create/page.tsx
 'use client';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -55,10 +56,10 @@ export default function CreateService() {
 
   return (
     <div className="max-w-5xl mx-auto py-6 px-4 md:px-6">
-      {/* Header */}
+      {/* Header dengan aksen emas */}
       <div className="mb-6">
         <div className="flex items-center gap-3">
-          <div className="w-1.5 h-8 bg-red-500 rounded-full"></div>
+          <div className="w-1.5 h-8 bg-gold-500 rounded-full"></div>
           <h1 className="text-2xl md:text-3xl font-bold text-gray-800">
             Tambah Layanan Baru
           </h1>
@@ -83,14 +84,14 @@ export default function CreateService() {
               {/* Judul Layanan */}
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-1.5">
-                  Judul Layanan <span className="text-red-500">*</span>
+                  Judul Layanan <span className="text-gold-500">*</span>
                 </label>
                 <input
                   type="text"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   required
-                  className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent transition bg-white"
+                  className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-gold-400 focus:border-transparent transition bg-white"
                   placeholder="Contoh: Konsultasi Bisnis, Pengembangan Website, dll"
                 />
               </div>
@@ -98,14 +99,14 @@ export default function CreateService() {
               {/* Deskripsi */}
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-1.5">
-                  Deskripsi <span className="text-red-500">*</span>
+                  Deskripsi <span className="text-gold-500">*</span>
                 </label>
                 <textarea
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   required
                   rows={5}
-                  className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent transition bg-white resize-none"
+                  className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-gold-400 focus:border-transparent transition bg-white resize-none"
                   placeholder="Jelaskan detail layanan, manfaat, dan keunggulannya..."
                 />
                 <p className="text-xs text-gray-400 mt-1">{description.length} karakter</p>
@@ -120,7 +121,7 @@ export default function CreateService() {
                   type="text"
                   value={icon}
                   onChange={(e) => setIcon(e.target.value)}
-                  className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent transition bg-white"
+                  className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-gold-400 focus:border-transparent transition bg-white"
                   placeholder="⭐ atau gunakan emoji / teks"
                 />
                 <div className="mt-3">
@@ -133,8 +134,8 @@ export default function CreateService() {
                         onClick={() => setIcon(suggestion)}
                         className={`w-10 h-10 rounded-lg border transition-all duration-200 flex items-center justify-center text-xl ${
                           icon === suggestion
-                            ? 'border-red-400 bg-red-50 ring-1 ring-red-400'
-                            : 'border-gray-200 hover:border-red-300 hover:bg-red-50'
+                            ? 'border-gold-400 bg-gold-50 ring-1 ring-gold-400'
+                            : 'border-gray-200 hover:border-gold-300 hover:bg-gold-50'
                         }`}
                       >
                         {suggestion}
@@ -155,7 +156,7 @@ export default function CreateService() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="px-5 py-2.5 rounded-lg bg-red-600 text-white font-medium hover:bg-red-700 transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                  className="px-5 py-2.5 rounded-lg bg-gold-600 text-white font-medium hover:bg-gold-700 transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
                 >
                   {loading ? (
                     <>
@@ -184,7 +185,7 @@ export default function CreateService() {
           <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden sticky top-24">
             <div className="px-5 py-3 bg-gray-50 border-b border-gray-200">
               <h3 className="text-sm font-semibold text-gray-700 flex items-center gap-2">
-                <svg className="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                 </svg>
@@ -194,7 +195,7 @@ export default function CreateService() {
             <div className="p-5 flex justify-center">
               <div className="w-full bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden transition-all hover:shadow-md">
                 <div className="p-5 text-center">
-                  <div className="w-20 h-20 bg-gray-100 rounded-xl flex items-center justify-center mx-auto mb-4 text-4xl">
+                  <div className="w-20 h-20 bg-gold-50 rounded-xl flex items-center justify-center mx-auto mb-4 text-4xl">
                     {icon || '⭐'}
                   </div>
                   <h4 className="text-lg font-bold text-gray-800 mb-2 line-clamp-1">{title || 'Judul Layanan'}</h4>

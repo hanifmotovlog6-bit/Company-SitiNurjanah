@@ -1,3 +1,4 @@
+// app/admin/portfolios/create/page.tsx
 'use client';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -70,10 +71,10 @@ export default function CreatePortfolio() {
 
   return (
     <div className="max-w-6xl mx-auto py-6 px-4 md:px-6">
-      {/* Header */}
+      {/* Header dengan aksen emas */}
       <div className="mb-6">
         <div className="flex items-center gap-3">
-          <div className="w-1.5 h-8 bg-red-500 rounded-full"></div>
+          <div className="w-1.5 h-8 bg-gold-500 rounded-full"></div>
           <h1 className="text-2xl md:text-3xl font-bold text-gray-800">
             Tambah Portfolio
           </h1>
@@ -98,14 +99,14 @@ export default function CreatePortfolio() {
               {/* Judul */}
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-1.5">
-                  Judul <span className="text-red-500">*</span>
+                  Judul <span className="text-gold-500">*</span>
                 </label>
                 <input
                   type="text"
                   value={form.title}
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
                   required
-                  className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent transition bg-white"
+                  className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-gold-400 focus:border-transparent transition bg-white"
                   placeholder="Contoh: Aplikasi Mobile BankX"
                 />
               </div>
@@ -113,14 +114,14 @@ export default function CreatePortfolio() {
               {/* Deskripsi */}
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-1.5">
-                  Deskripsi <span className="text-red-500">*</span>
+                  Deskripsi <span className="text-gold-500">*</span>
                 </label>
                 <textarea
                   value={form.description}
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
                   required
                   rows={5}
-                  className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent transition bg-white resize-none"
+                  className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-gold-400 focus:border-transparent transition bg-white resize-none"
                   placeholder="Jelaskan detail project..."
                 />
                 <p className="text-xs text-gray-400 mt-1">{form.description.length} karakter</p>
@@ -135,16 +136,16 @@ export default function CreatePortfolio() {
                   type="date"
                   value={form.project_date}
                   onChange={(e) => setForm({ ...form, project_date: e.target.value })}
-                  className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent transition bg-white"
+                  className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-gold-400 focus:border-transparent transition bg-white"
                 />
               </div>
 
               {/* Gambar */}
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-1.5">
-                  Gambar <span className="text-red-500">*</span>
+                  Gambar <span className="text-gold-500">*</span>
                 </label>
-                <div className="border-2 border-dashed border-gray-200 rounded-lg p-4 hover:border-red-300 transition bg-gray-50/20">
+                <div className="border-2 border-dashed border-gray-200 rounded-lg p-4 hover:border-gold-300 transition bg-gray-50/20">
                   <input
                     type="file"
                     accept="image/*"
@@ -168,7 +169,7 @@ export default function CreatePortfolio() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="px-5 py-2.5 rounded-lg bg-red-600 text-white font-medium hover:bg-red-700 transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                  className="px-5 py-2.5 rounded-lg bg-gold-600 text-white font-medium hover:bg-gold-700 transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
                 >
                   {loading ? (
                     <>
@@ -197,7 +198,7 @@ export default function CreatePortfolio() {
           <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden sticky top-24">
             <div className="px-5 py-3 bg-gray-50 border-b border-gray-200">
               <h3 className="text-sm font-semibold text-gray-700 flex items-center gap-2">
-                <svg className="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 text-gold-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                 </svg>
