@@ -70,24 +70,24 @@ export default function CreatePortfolio() {
 
   return (
     <div className="max-w-6xl mx-auto py-6 px-4 md:px-6">
-      {/* Header dengan gradien cyan */}
+      {/* Header */}
       <div className="mb-6">
         <div className="flex items-center gap-3">
-          <div className="w-1.5 h-8 bg-gradient-to-b from-cyan-500 to-cyan-600 rounded-full"></div>
-          <h1 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-cyan-700 to-cyan-500 bg-clip-text text-transparent">
-            Tambah Menu Baru
+          <div className="w-1.5 h-8 bg-red-500 rounded-full"></div>
+          <h1 className="text-2xl md:text-3xl font-bold text-gray-800">
+            Tambah Portfolio
           </h1>
         </div>
-        <p className="text-gray-500 text-sm mt-1 ml-3">Tambahkan menu makanan andalan CyanBites</p>
+        <p className="text-gray-500 text-sm mt-1 ml-3">Tambahkan project portfolio baru</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Form Utama - 2 kolom */}
+        {/* Form Utama */}
         <div className="lg:col-span-2">
-          <div className="bg-white rounded-2xl shadow-md border border-cyan-100 overflow-hidden">
+          <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
             <form onSubmit={handleSubmit} className="p-6 space-y-6">
               {error && (
-                <div className="flex items-center gap-2 p-3 bg-red-50 text-red-600 rounded-xl text-sm border border-red-200">
+                <div className="flex items-center gap-2 p-3 bg-red-50 text-red-600 rounded-lg text-sm border border-red-200">
                   <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
@@ -97,22 +97,22 @@ export default function CreatePortfolio() {
 
               {/* Judul */}
               <div>
-                <label className="block text-sm font-semibold text-cyan-900 mb-1.5">
-                  Judul Menu <span className="text-red-500">*</span>
+                <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                  Judul <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="text"
                   value={form.title}
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
                   required
-                  className="w-full border border-cyan-200 rounded-xl px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition bg-cyan-50/30"
-                  placeholder="Contoh: Beef Burger Deluxe"
+                  className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent transition bg-white"
+                  placeholder="Contoh: Aplikasi Mobile BankX"
                 />
               </div>
 
-              {/* Deskripsi (satu field) */}
+              {/* Deskripsi */}
               <div>
-                <label className="block text-sm font-semibold text-cyan-900 mb-1.5">
+                <label className="block text-sm font-semibold text-gray-700 mb-1.5">
                   Deskripsi <span className="text-red-500">*</span>
                 </label>
                 <textarea
@@ -120,56 +120,55 @@ export default function CreatePortfolio() {
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
                   required
                   rows={5}
-                  className="w-full border border-cyan-200 rounded-xl px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition bg-cyan-50/30 resize-none"
-                  placeholder="Ceritakan tentang menu ini, bahan, rasa, dll."
+                  className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent transition bg-white resize-none"
+                  placeholder="Jelaskan detail project..."
                 />
                 <p className="text-xs text-gray-400 mt-1">{form.description.length} karakter</p>
               </div>
 
-              {/* Tanggal Rilis */}
+              {/* Tanggal */}
               <div>
-                <label className="block text-sm font-semibold text-cyan-900 mb-1.5">
-                  Tanggal Rilis <span className="text-red-500">*</span>
+                <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                  Tanggal
                 </label>
                 <input
                   type="date"
                   value={form.project_date}
                   onChange={(e) => setForm({ ...form, project_date: e.target.value })}
-                  required
-                  className="w-full border border-cyan-200 rounded-xl px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition bg-cyan-50/30"
+                  className="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent transition bg-white"
                 />
               </div>
 
               {/* Gambar */}
               <div>
-                <label className="block text-sm font-semibold text-cyan-900 mb-1.5">
-                  Gambar Menu <span className="text-red-500">*</span>
+                <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                  Gambar <span className="text-red-500">*</span>
                 </label>
-                <div className="border-2 border-dashed border-cyan-200 rounded-xl p-4 hover:border-cyan-400 transition bg-cyan-50/20">
+                <div className="border-2 border-dashed border-gray-200 rounded-lg p-4 hover:border-red-300 transition bg-gray-50/20">
                   <input
                     type="file"
                     accept="image/*"
                     onChange={handleImageChange}
                     required
-                    className="w-full text-sm text-gray-500 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-cyan-100 file:text-cyan-700 hover:file:bg-cyan-200"
+                    className="w-full text-sm text-gray-500 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-gray-100 file:text-gray-700 hover:file:bg-gray-200"
                   />
-                  <p className="text-xs text-gray-400 mt-2">Format: JPG, PNG, WEBP. Maks 2MB</p>
+                  <p className="text-xs text-gray-400 mt-2">Format: JPG, PNG, WEBP</p>
                 </div>
               </div>
 
               {/* Tombol Aksi */}
-              <div className="flex justify-end gap-3 pt-4 border-t border-cyan-100">
+              <div className="flex justify-end gap-3 pt-4 border-t border-gray-200">
                 <button
                   type="button"
                   onClick={() => router.back()}
-                  className="px-5 py-2.5 rounded-xl border border-cyan-300 text-cyan-700 font-medium hover:bg-cyan-50 transition"
+                  className="px-5 py-2.5 rounded-lg border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 transition"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={loading}
-                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-cyan-600 text-white font-medium hover:shadow-lg transition shadow-md disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                  className="px-5 py-2.5 rounded-lg bg-red-600 text-white font-medium hover:bg-red-700 transition shadow-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
                 >
                   {loading ? (
                     <>
@@ -184,7 +183,7 @@ export default function CreatePortfolio() {
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                       </svg>
-                      Simpan Menu
+                      Simpan Portfolio
                     </>
                   )}
                 </button>
@@ -193,12 +192,12 @@ export default function CreatePortfolio() {
           </div>
         </div>
 
-        {/* Live Preview Card - di kanan */}
+        {/* Live Preview */}
         <div className="lg:col-span-1">
-          <div className="bg-white rounded-2xl shadow-md border border-cyan-100 overflow-hidden sticky top-24">
-            <div className="px-5 py-3 bg-gradient-to-r from-cyan-50 to-white border-b border-cyan-100">
-              <h3 className="text-sm font-semibold text-cyan-800 flex items-center gap-2">
-                <svg className="w-4 h-4 text-cyan-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden sticky top-24">
+            <div className="px-5 py-3 bg-gray-50 border-b border-gray-200">
+              <h3 className="text-sm font-semibold text-gray-700 flex items-center gap-2">
+                <svg className="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                 </svg>
@@ -206,13 +205,12 @@ export default function CreatePortfolio() {
               </h3>
             </div>
             <div className="p-5">
-              <div className="bg-white rounded-xl shadow-lg border border-cyan-100 overflow-hidden">
-                {/* Gambar preview */}
-                <div className="h-48 overflow-hidden bg-gradient-to-br from-cyan-100 to-cyan-200">
+              <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                <div className="h-48 overflow-hidden bg-gray-100">
                   {preview ? (
                     <img src={preview} alt="Preview" className="w-full h-full object-cover" />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-cyan-400">
+                    <div className="w-full h-full flex items-center justify-center text-gray-300">
                       <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                       </svg>
@@ -220,15 +218,15 @@ export default function CreatePortfolio() {
                   )}
                 </div>
                 <div className="p-4">
-                  <h4 className="text-lg font-bold text-cyan-900 line-clamp-1">{form.title || 'Judul Menu'}</h4>
-                  <p className="text-sm text-gray-600 mt-1 line-clamp-3">{form.description || 'Deskripsi akan muncul di sini...'}</p>
+                  <h4 className="text-lg font-bold text-gray-800 line-clamp-1">{form.title || 'Judul Portfolio'}</h4>
+                  <p className="text-sm text-gray-500 mt-1 line-clamp-3">{form.description || 'Deskripsi akan muncul di sini...'}</p>
                   {form.project_date && (
-                    <p className="text-xs text-cyan-500 mt-2">{new Date(form.project_date).toLocaleDateString('id-ID')}</p>
+                    <p className="text-xs text-gray-400 mt-2">{new Date(form.project_date).toLocaleDateString('id-ID')}</p>
                   )}
                 </div>
               </div>
             </div>
-            <div className="px-5 py-3 bg-cyan-50/30 border-t border-cyan-100 text-center">
+            <div className="px-5 py-3 bg-gray-50 border-t border-gray-200 text-center">
               <p className="text-xs text-gray-400">Preview akan berubah saat Anda mengetik</p>
             </div>
           </div>

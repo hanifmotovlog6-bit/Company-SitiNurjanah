@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -13,14 +14,24 @@ class DatabaseSeeder extends Seeder
         $this->call([
             ServicesTableSeeder::class,
             PortfoliosTableSeeder::class,
-            PagesTableSeeder::class,
+            // PagesTableSeeder::class,
         ]);
 
-        // Buat user admin untuk login
-        User::create([
-            'name' => 'Admin',
-            'email' => 'admin@example.com',
-            'password' => bcrypt('password123'),
-        ]);
+        // Buat user admin pakai updateOrCreate biar gak error duplicate
+        User::updateOrCreate(
+            ['email' => 'admin@example.com'], // Cari berdasarkan email
+            [
+                'name' => 'Admin',
+                'password' => Hash::make('password123'),
+            ]
+        );
+
+        User::updateOrCreate(
+            ['email' => 'hanif@gmail.com'],
+            [
+                'name' => 'Hanif Rizqullah',
+                'password' => Hash::make('hanif123'),
+            ]
+        );
     }
 }

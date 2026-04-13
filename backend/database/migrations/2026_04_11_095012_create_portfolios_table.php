@@ -11,13 +11,17 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // database/migrations/xxxx_create_portfolios_table.php
         Schema::create('portfolios', function (Blueprint $table) {
             $table->id();
             $table->string('title');
             $table->text('description');
-            $table->longText('full_description');
-            $table->string('image');
-            $table->date('project_date');
+            $table->string('image')->nullable();
+            $table->string('client')->nullable();      // Nama client
+            $table->string('year')->nullable();        // Tahun pengerjaan
+            $table->string('category')->nullable();    // Kategori project
+            $table->json('technologies')->nullable();  // Tech stack yang digunakan
+            $table->integer('order')->default(0);
             $table->timestamps();
         });
     }

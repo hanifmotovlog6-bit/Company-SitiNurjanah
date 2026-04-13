@@ -16,61 +16,82 @@ export default async function ServicesPage() {
 
   return (
     <main className="bg-white overflow-hidden font-sans">
-      {/* Hero Section dengan tema Cyan - Makanan Cepat Saji */}
-      <section className="relative w-full bg-cyan-900 py-20 md:py-28 overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center opacity-20"
-          style={{
-            backgroundImage:
-              "url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600&q=80')",
-          }}
-        ></div>
-        <div className="relative max-w-7xl mx-auto px-6 text-center text-white">
-          <div className="inline-block px-4 py-1 rounded-full bg-cyan-500/20 backdrop-blur-sm text-cyan-100 text-sm font-semibold tracking-wide mb-6 border border-cyan-400/40">
-            ⚡ Fast & Fresh
+      {/* ========== HERO SECTION - FOTO BESAR, TEXT RATA KIRI ========== */}
+      <section className="relative w-full">
+        <div className="relative h-[65vh] md:h-[75vh] w-full overflow-hidden">
+          <div
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+            style={{
+              backgroundImage: `url('https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQiqy14nBj6yacITdD8afM8W5O7tU3xRabvIdppiD2qc2Iyaymh')`,
+            }}
+          >
+            <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-transparent" />
           </div>
-          <h1 className="text-4xl md:text-6xl font-extrabold mb-4">
-            Layanan <span className="text-cyan-300">CyanBites</span>
-          </h1>
-          <p className="text-lg md:text-xl max-w-2xl mx-auto text-cyan-100">
-            Dari pesan antar kilat hingga katering eksklusif — kami siap melayani Anda dengan kecepatan dan rasa terbaik.
-          </p>
+          
+          <div className="absolute bottom-0 left-0 right-0 pb-16 md:pb-24 px-6 md:px-12 lg:px-24">
+            <div className="max-w-3xl">
+              <div className="inline-block px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-sm text-white text-sm font-semibold tracking-wide mb-5 border border-white/30">
+                ✦ Layanan Kami ✦
+              </div>
+              <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-4 leading-tight drop-shadow-2xl">
+                Layanan <span className="text-red-400">Profesional</span>
+              </h1>
+              <p className="text-base md:text-xl text-white/90 max-w-2xl leading-relaxed">
+                Dari konsultasi hingga eksekusi — kami siap membantu Anda dengan solusi terbaik dan pelayanan prima.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Daftar Layanan - Grid Modern dengan tema Cyan */}
-      <section className="w-full py-20 bg-cyan-50/30">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-12">
-            <span className="text-cyan-600 font-semibold tracking-wide uppercase text-sm">Yang Kami Tawarkan</span>
-            <h2 className="text-4xl md:text-5xl font-bold text-cyan-900 mt-2">Nikmati Kemudahan & Kecepatan</h2>
-            <div className="w-20 h-0.5 bg-cyan-500 mx-auto mt-4 rounded-full"></div>
-            <p className="text-gray-500 mt-4 max-w-2xl mx-auto">Pilih layanan yang paling sesuai dengan kebutuhan Anda.</p>
+      {/* ========== DAFTAR LAYANAN - LIST ARTIKEL (BUKAN CARD) ========== */}
+      <section className="w-full py-24 bg-gradient-to-b from-white to-red-50/30">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="text-center mb-16">
+            <span className="text-red-600 font-semibold tracking-wide uppercase text-sm">Yang Kami Tawarkan</span>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mt-2">Solusi Profesional</h2>
+            <div className="w-16 h-0.5 bg-red-500 mx-auto mt-4 rounded-full"></div>
+            <p className="text-gray-500 mt-4 max-w-2xl mx-auto">
+              Pilih layanan yang paling sesuai dengan kebutuhan bisnis Anda.
+            </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.map((service: any) => (
+          <div className="space-y-8">
+            {services.map((service: any, index: number) => (
               <div
                 key={service.id}
-                className="group bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 border border-cyan-100 hover:-translate-y-2 flex flex-col overflow-hidden"
+                className="group border-b border-gray-100 last:border-0 pb-8 last:pb-0"
               >
-                <div className="h-1 w-full bg-gradient-to-r from-cyan-500 to-cyan-600"></div>
-                <div className="p-8 text-center flex flex-col items-center">
-                  <div className="w-20 h-20 bg-gradient-to-br from-cyan-500 to-cyan-600 rounded-2xl flex items-center justify-center text-3xl mb-4 transition-transform group-hover:scale-110 duration-300 shadow-md">
-                    {service.icon ? (
-                      <span className="text-white text-3xl">{service.icon}</span>
-                    ) : (
-                      <svg className="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-                      </svg>
-                    )}
+                <div className="flex flex-col md:flex-row md:items-start gap-6 md:gap-8">
+                  {/* Icon Section */}
+                  <div className="flex-shrink-0">
+                    <div className="w-16 h-16 bg-red-100 rounded-2xl flex items-center justify-center text-3xl group-hover:bg-red-600 transition-colors duration-300">
+                      {service.icon ? (
+                        <span className="text-red-600 group-hover:text-white transition-colors text-3xl">
+                          {service.icon}
+                        </span>
+                      ) : (
+                        <svg className="w-8 h-8 text-red-600 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                        </svg>
+                      )}
+                    </div>
                   </div>
-                  <h2 className="text-2xl font-bold text-cyan-900 mb-3">
-                    {service.title}
-                  </h2>
-                  <p className="text-gray-600 leading-relaxed">
-                    {service.description}
-                  </p>
+                  
+                  {/* Content Section */}
+                  <div className="flex-1">
+                    <div className="flex items-center gap-3 mb-2">
+                      <span className="text-red-500 font-mono text-sm font-semibold">
+                        {(index + 1).toString().padStart(2, '0')}
+                      </span>
+                      <h3 className="text-xl md:text-2xl font-bold text-gray-800 group-hover:text-red-600 transition-colors">
+                        {service.title}
+                      </h3>
+                    </div>
+                    <p className="text-gray-600 leading-relaxed pl-0 md:pl-12">
+                      {service.description}
+                    </p>
+                  </div>
                 </div>
               </div>
             ))}
@@ -78,42 +99,50 @@ export default async function ServicesPage() {
         </div>
       </section>
 
-      {/* Komitmen Kami & Statistik Interaktif */}
-      <section className="w-full py-20 bg-white">
+      {/* ========== KOMITMEN & STATISTIK ========== */}
+      <section className="w-full py-24 bg-white">
         <div className="max-w-5xl mx-auto px-6">
           <div className="text-center mb-12">
-            <span className="text-cyan-600 font-semibold tracking-wide uppercase text-sm">Komitmen Kami</span>
-            <h2 className="text-4xl md:text-5xl font-bold text-cyan-900 mt-2">Mengapa Memilih Layanan Kami?</h2>
-            <div className="w-20 h-0.5 bg-cyan-500 mx-auto mt-4 rounded-full"></div>
+            <span className="text-red-600 font-semibold tracking-wide uppercase text-sm">Komitmen Kami</span>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mt-2">Mengapa Memilih Kami?</h2>
+            <div className="w-16 h-0.5 bg-red-500 mx-auto mt-4 rounded-full"></div>
           </div>
+          
           <div className="prose prose-lg text-gray-700 mx-auto text-justify leading-relaxed space-y-6">
-            <p className="text-xl text-cyan-800 font-semibold">
-              Kami tidak sekadar menyajikan makanan. Kami memberikan pengalaman kuliner yang cepat, bersih, dan berkesan.
+            <p className="text-xl text-red-700 font-medium italic text-center">
+              "Kami memberikan solusi profesional yang tepat sasaran untuk bisnis Anda."
             </p>
-            <p>
-              Setiap layanan dirancang untuk gaya hidup modern yang mengutamakan kecepatan tanpa mengorbankan kualitas. Dari pemesanan hingga pengantaran, tim kami memastikan setiap detail berjalan mulus.
+            <p className="text-gray-600">
+              Setiap layanan dirancang untuk kebutuhan bisnis modern yang mengutamakan efisiensi, 
+              kualitas, dan hasil maksimal. Tim profesional kami memastikan setiap detail 
+              berjalan sesuai rencana.
             </p>
-            <div className="grid md:grid-cols-3 gap-6 mt-8 text-center">
-              <div className="p-4 bg-cyan-50 rounded-xl shadow-sm hover:shadow-md transition">
-                <div className="text-3xl font-bold text-cyan-700">15 menit</div>
-                <div className="text-gray-600">Waktu Pengantaran</div>
+            
+            {/* Statistik Grid - Clean Tanpa Card */}
+            <div className="grid md:grid-cols-3 gap-8 mt-10 text-center">
+              <div className="border-b-2 border-red-200 pb-4">
+                <div className="text-4xl font-bold text-red-600">24/7</div>
+                <div className="text-gray-500 text-sm mt-1">Layanan Support</div>
               </div>
-              <div className="p-4 bg-cyan-50 rounded-xl shadow-sm hover:shadow-md transition">
-                <div className="text-3xl font-bold text-cyan-700">10.000+</div>
-                <div className="text-gray-600">Pesanan Terpenuhi</div>
+              <div className="border-b-2 border-red-200 pb-4">
+                <div className="text-4xl font-bold text-red-600">100+</div>
+                <div className="text-gray-500 text-sm mt-1">Klien Terpercaya</div>
               </div>
-              <div className="p-4 bg-cyan-50 rounded-xl shadow-sm hover:shadow-md transition">
-                <div className="text-3xl font-bold text-cyan-700">4.9/5</div>
-                <div className="text-gray-600">Rating Pelanggan</div>
+              <div className="border-b-2 border-red-200 pb-4">
+                <div className="text-4xl font-bold text-red-600">4.9/5</div>
+                <div className="text-gray-500 text-sm mt-1">Kepuasan Klien</div>
               </div>
             </div>
-            <p>
-              Siap menikmati kemudahan layanan kami? Pesan sekarang dan rasakan sendiri kecepatan serta kelezatan CyanBites.
+            
+            <p className="text-gray-600 mt-8">
+              Siap meningkatkan bisnis Anda dengan layanan profesional kami? 
+              Hubungi tim kami untuk konsultasi gratis.
             </p>
-            <div className="text-center mt-8">
+            
+            <div className="text-center mt-10">
               <Link
                 href="/contact"
-                className="inline-block px-8 py-3 bg-gradient-to-r from-cyan-500 to-cyan-600 text-white font-semibold rounded-full shadow-md hover:shadow-xl transition transform hover:scale-105"
+                className="inline-block px-8 py-3 bg-red-600 text-white font-semibold rounded-full shadow-md hover:bg-red-700 transition transform hover:scale-105"
               >
                 Hubungi Kami →
               </Link>

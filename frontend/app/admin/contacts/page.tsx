@@ -92,7 +92,7 @@ export default function ContactsList() {
   if (loading) {
     return (
       <div className="flex justify-center items-center h-64">
-        <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-cyan-500"></div>
+        <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-red-600"></div>
       </div>
     );
   }
@@ -100,14 +100,12 @@ export default function ContactsList() {
   const unreadCount = contacts.filter(c => !c.is_read).length;
 
   return (
-    <div className="p-4 md:p-6 bg-gradient-to-br from-cyan-50/30 to-white min-h-screen">
-      {/* Header dengan gradien cyan */}
+    <div className="p-4 md:p-6 bg-gray-50 min-h-screen">
+      {/* Header */}
       <div className="mb-8">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <h1 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-cyan-700 to-cyan-500 bg-clip-text text-transparent">
-              Pesan Kontak
-            </h1>
+            <h1 className="text-2xl md:text-3xl font-bold text-gray-800">Pesan Kontak</h1>
             <p className="text-gray-500 text-sm mt-1 flex items-center gap-2">
               <span className={`inline-block w-2 h-2 rounded-full ${unreadCount > 0 ? 'bg-amber-500 animate-pulse' : 'bg-green-500'}`}></span>
               {unreadCount > 0 ? `${unreadCount} pesan belum dibaca` : 'Semua pesan sudah dibaca'}
@@ -115,7 +113,7 @@ export default function ContactsList() {
           </div>
           <button
             onClick={fetchContacts}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm bg-white text-cyan-700 rounded-xl border border-cyan-200 hover:bg-cyan-50 transition shadow-sm"
+            className="inline-flex items-center gap-2 px-4 py-2 text-sm bg-white text-gray-700 rounded-lg border border-gray-200 hover:bg-gray-50 transition shadow-sm"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -127,15 +125,15 @@ export default function ContactsList() {
 
       {/* Statistik ringkas */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-        <div className="bg-white rounded-xl p-4 border border-cyan-100 shadow-sm">
+        <div className="bg-white rounded-lg p-4 border border-gray-200 shadow-sm">
           <p className="text-sm text-gray-500">Total Pesan</p>
-          <p className="text-2xl font-bold text-cyan-800">{contacts.length}</p>
+          <p className="text-2xl font-bold text-gray-800">{contacts.length}</p>
         </div>
-        <div className="bg-white rounded-xl p-4 border border-cyan-100 shadow-sm">
+        <div className="bg-white rounded-lg p-4 border border-gray-200 shadow-sm">
           <p className="text-sm text-gray-500">Belum Dibaca</p>
           <p className="text-2xl font-bold text-amber-600">{unreadCount}</p>
         </div>
-        <div className="bg-white rounded-xl p-4 border border-cyan-100 shadow-sm">
+        <div className="bg-white rounded-lg p-4 border border-gray-200 shadow-sm">
           <p className="text-sm text-gray-500">Sudah Dibaca</p>
           <p className="text-2xl font-bold text-green-600">{contacts.length - unreadCount}</p>
         </div>
@@ -144,7 +142,7 @@ export default function ContactsList() {
       {/* Filter & Search */}
       <div className="flex flex-col sm:flex-row gap-4 mb-6">
         <div className="relative flex-1 max-w-md">
-          <svg className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
           <input
@@ -152,36 +150,36 @@ export default function ContactsList() {
             placeholder="Cari berdasarkan nama, email, atau pesan..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 border border-cyan-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent bg-white/80 backdrop-blur-sm text-gray-900"
+            className="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent bg-white text-gray-900"
           />
         </div>
         <div className="flex gap-2">
           <button
             onClick={() => setFilterStatus('all')}
-            className={`px-4 py-2 rounded-xl text-sm font-medium transition ${
+            className={`px-4 py-2 rounded-lg text-sm font-medium transition ${
               filterStatus === 'all'
-                ? 'bg-cyan-500 text-white shadow-md'
-                : 'bg-white border border-cyan-200 text-cyan-700 hover:bg-cyan-50'
+                ? 'bg-red-500 text-white shadow-sm'
+                : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'
             }`}
           >
             Semua
           </button>
           <button
             onClick={() => setFilterStatus('unread')}
-            className={`px-4 py-2 rounded-xl text-sm font-medium transition ${
+            className={`px-4 py-2 rounded-lg text-sm font-medium transition ${
               filterStatus === 'unread'
-                ? 'bg-amber-500 text-white shadow-md'
-                : 'bg-white border border-cyan-200 text-cyan-700 hover:bg-cyan-50'
+                ? 'bg-amber-500 text-white shadow-sm'
+                : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'
             }`}
           >
             Belum Dibaca
           </button>
           <button
             onClick={() => setFilterStatus('read')}
-            className={`px-4 py-2 rounded-xl text-sm font-medium transition ${
+            className={`px-4 py-2 rounded-lg text-sm font-medium transition ${
               filterStatus === 'read'
-                ? 'bg-green-500 text-white shadow-md'
-                : 'bg-white border border-cyan-200 text-cyan-700 hover:bg-cyan-50'
+                ? 'bg-green-500 text-white shadow-sm'
+                : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'
             }`}
           >
             Sudah Dibaca
@@ -191,9 +189,9 @@ export default function ContactsList() {
 
       {/* Daftar Pesan - Card Modern */}
       {filteredContacts.length === 0 ? (
-        <div className="bg-white/80 backdrop-blur-sm rounded-2xl border border-cyan-100 p-12 text-center shadow-sm">
-          <div className="w-16 h-16 bg-cyan-100 rounded-full flex items-center justify-center mx-auto mb-4">
-            <svg className="w-8 h-8 text-cyan-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div className="bg-white rounded-lg border border-gray-200 p-12 text-center shadow-sm">
+          <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
             </svg>
           </div>
@@ -206,21 +204,21 @@ export default function ContactsList() {
             return (
               <div
                 key={msg.id}
-                className={`group bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 border ${
-                  !msg.is_read ? 'border-l-4 border-l-amber-500 border-cyan-100' : 'border-cyan-100'
+                className={`group bg-white rounded-lg shadow-sm hover:shadow-md transition-all duration-300 border ${
+                  !msg.is_read ? 'border-l-4 border-l-amber-500 border-gray-200' : 'border-gray-200'
                 } hover:-translate-y-0.5`}
               >
                 <div className="p-5">
                   <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-3">
                     <div className="flex-1">
                       <div className="flex items-center gap-3 flex-wrap">
-                        <strong className="text-lg font-bold text-cyan-900">{msg.name}</strong>
+                        <strong className="text-lg font-bold text-gray-800">{msg.name}</strong>
                         <span className={`px-2.5 py-0.5 text-xs font-medium rounded-full ${status.class}`}>
                           {status.text}
                         </span>
                       </div>
                       <p className="text-gray-500 text-sm mt-1 flex items-center gap-1">
-                        <svg className="w-3.5 h-3.5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg className="w-3.5 h-3.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                         </svg>
                         {msg.email}
@@ -233,18 +231,18 @@ export default function ContactsList() {
                       {new Date(msg.created_at).toLocaleString('id-ID')}
                     </div>
                   </div>
-                  <div className="mt-3 p-4 bg-cyan-50/30 rounded-xl border border-cyan-100">
-                    <p className="text-gray-700 whitespace-pre-wrap text-sm leading-relaxed">
+                  <div className="mt-3 p-4 bg-gray-50 rounded-lg border border-gray-100">
+                    <p className="text-gray-600 whitespace-pre-wrap text-sm leading-relaxed">
                       {msg.message}
                     </p>
                   </div>
                   <div className="mt-4 flex justify-end">
                     <button
                       onClick={() => toggleRead(msg.id, msg.is_read)}
-                      className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition ${
+                      className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition ${
                         msg.is_read
                           ? 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                          : 'bg-cyan-100 text-cyan-700 hover:bg-cyan-200'
+                          : 'bg-red-50 text-red-600 hover:bg-red-100'
                       }`}
                     >
                       {msg.is_read ? (

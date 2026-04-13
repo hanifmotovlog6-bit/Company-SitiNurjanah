@@ -8,6 +8,7 @@ use App\Http\Controllers\API\PageController;
 use App\Http\Controllers\API\PortfolioController;
 use App\Http\Controllers\API\ServiceController;
 use App\Http\Controllers\API\ContactController;
+use App\Http\Controllers\Api\AboutController;
 
 // ========== LOGIN ENDPOINT (MANUAL) ==========
 Route::post('/login', function (Request $request) {
@@ -37,6 +38,8 @@ Route::middleware('auth:sanctum')->post('/logout', function (Request $request) {
 });
 
 // ========== PUBLIC ENDPOINTS ==========
+Route::apiResource('services', App\Http\Controllers\API\ServiceController::class)->only(['index', 'show']);
+Route::get('/about', [AboutController::class, 'index']);
 Route::get('/pages', [PageController::class, 'index']);
 Route::get('/pages/{slug}', [PageController::class, 'show']);
 Route::get('/pages/id/{id}', [PageController::class, 'showById']);
@@ -48,6 +51,10 @@ Route::post('/contact', [ContactController::class, 'store']);
 
 // ========== PROTECTED ADMIN ENDPOINTS ==========
 Route::middleware('auth:sanctum')->group(function () {
+    Route::prefix('admin')->middleware('auth:sanctum')->group(function () {
+    Route::apiResource('services', App\Http\Controllers\API\ServiceController::class)->except(['index', 'show']);
+});
+    Route::post('/about/update', [AboutController::class, 'update']); // untuk admin
     Route::apiResource('admin/pages', PageController::class)->except(['index', 'show']);
     Route::apiResource('admin/portfolios', PortfolioController::class)->except(['index', 'show']);
     Route::apiResource('admin/services', ServiceController::class)->except(['index', 'show']);
